@@ -10,6 +10,8 @@ export const AppContext = createContext();
 export const AppContextProvider = (props) => {
 
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
+    axios.defaults.baseURL = backendUrl;
+    axios.defaults.withCredentials = true;
 
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [userData, setUserData] = useState(null);
