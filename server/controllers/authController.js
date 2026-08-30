@@ -351,7 +351,8 @@ export const resetPassword = async (req, res) => {
             });
         }
 
-        if (!user.resetOtp || user.resetOtp !== otp) {
+        // Convert both values to String to avoid Type Mismatch during strict comparison
+        if (!user.resetOtp || String(user.resetOtp) !== String(otp)) {
             return res.status(400).json({
                 success: false,
                 message: 'Invalid OTP'
